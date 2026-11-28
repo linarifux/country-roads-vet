@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-950: #041f18;
+  --color-emerald-900: #073327;
+  --color-emerald-800: #0c4a39;
+  --color-teal-lux: #0d7a78;
+  --color-gold-400: #f7c963;
+  --color-gold-500: #eab338;
+  --color-gold-600: #c98e1b;
+  --color-coral-500: #ff6b57;
+  --color-coral-600: #e85541;
+  --color-ivory: #faf8f4;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: #16241f;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Luxury Glassmorphism */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.glass-nav-scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(13, 122, 120, 0.14);
+}
+
+.glass-dark {
+  background: rgba(4, 31, 24, 0.62);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+/* Vibrant Gradient Shimmer CTA */
+.btn-luxury {
+  background: linear-gradient(135deg, #073327 0%, #0d7a78 55%, #073327 100%);
+  background-size: 200% auto;
+  transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-luxury:hover {
+  background-position: right center;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -6px rgba(13, 122, 120, 0.4);
+}
+
+.btn-coral {
+  background: linear-gradient(135deg, #ff6b57 0%, #f59e0b 100%);
+  transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.2s ease;
+}
+
+.btn-coral:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 12px 24px -6px rgba(255, 107, 87, 0.45);
+}

@@ -103,8 +103,26 @@ export default function Navbar() {
     };
   }, []);
 
+  // Always navigates to "/" and smoothly scrolls to the very top
+  const handleHomeClick = (e) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    setMoreOpen(false);
+    setActiveSection('home');
+
+    if (location.pathname !== '/' || location.hash) {
+      navigate('/');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // Works seamlessly from both "/" and subpages like "/shop" or "/client-portal"
   const handleSectionClick = (e, sectionId) => {
+    if (sectionId === 'home') {
+      handleHomeClick(e);
+      return;
+    }
+
     e.preventDefault();
     setMobileOpen(false);
     setMoreOpen(false);
@@ -147,7 +165,11 @@ export default function Navbar() {
           }`}
         >
           {/* Brand Logo */}
-          <Link to="/" className="group flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <Link
+            to="/"
+            onClick={handleHomeClick}
+            className="group flex shrink-0 items-center gap-2.5 sm:gap-3"
+          >
             <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-lux text-gold-400 shadow-md transition-all duration-300 group-hover:rotate-[-6deg] group-hover:scale-105 sm:h-11 sm:w-11">
               <svg viewBox="0 0 40 40" fill="none" className="h-6 w-6 sm:h-7 sm:w-7">
                 <circle cx="13" cy="14" r="2.8" fill="currentColor" />
@@ -190,7 +212,7 @@ export default function Navbar() {
               return (
                 <a
                   key={item.id}
-                  href={`/#${item.id}`}
+                  href={item.id === 'home' ? '/' : `/#${item.id}`}
                   onClick={(e) => handleSectionClick(e, item.id)}
                   className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-all duration-200 xl:px-4 ${
                     isActive
@@ -366,7 +388,7 @@ export default function Navbar() {
                 return (
                   <a
                     key={item.id}
-                    href={`/#${item.id}`}
+                    href={item.id === 'home' ? '/' : `/#${item.id}`}
                     onClick={(e) => handleSectionClick(e, item.id)}
                     className={`rounded-xl px-3.5 py-2.5 text-sm font-bold transition ${
                       isActive

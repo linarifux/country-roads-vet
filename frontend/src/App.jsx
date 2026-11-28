@@ -7,6 +7,7 @@ import WaitlistPage from './pages/WaitlistPage';
 import AdminLoginPage from './pages/AdminLoginPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import ProtectedRoute from './components/common/ProtectedRoute';
+import ProductDetailPage from './pages/ProductDetailPage';
 
 /* Handles smooth scrolling on route & hash changes */
 function ScrollManager() {
@@ -90,6 +91,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/shop" element={<ShopPage />} />
+          <Route path="/shop/:id" element={<ProductDetailPage />} />
           <Route path="/client-portal" element={<ClientPortalPage />} />
           <Route path="/waitlist" element={<WaitlistPage />} />
           <Route path="/admin/login" element={<AdminLoginPage />} />
